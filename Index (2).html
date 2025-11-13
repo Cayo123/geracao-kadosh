@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geração Kadosh - Culto Jovem ✝️🔥</title>
+  <style>
+    body {
+      margin:0; padding:0;
+      height:100vh;
+      background: linear-gradient(135deg, #3b0ca0, #6f00ff, #8a2be2);
+      font-family:'Poppins',sans-serif;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      color:#fff; text-align:center;
+      overflow:hidden;
+    }
+    .floating-emoji {
+      position:absolute;
+      font-size:2.3rem;
+      opacity:0.7;
+      animation: floatEmoji 6s ease-in-out infinite;
+    }
+    @keyframes floatEmoji {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-25px) rotate(10deg); }
+    }
+    h1 {
+      font-size:4rem;
+      text-shadow:3px 3px 8px rgba(0,0,0,0.3);
+      margin-bottom:60px;
+      letter-spacing:2px;
+      animation: pulse 1.8s infinite;
+      background: linear-gradient(45deg, #ffd700, #ff69b4, #00ffff, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .box {
+      width:250px; height:250px;
+      background-color: rgba(255,255,255,0.15);
+      border:3px solid #fff;
+      border-radius:15px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.4rem; font-weight:bold;
+      cursor:pointer;
+      transition: all 0.3s ease;
+      box-shadow:0 0 20px rgba(255,255,255,0.2);
+    }
+    .box:hover {
+      background-color: rgba(255,255,255,0.3);
+      transform: scale(1.05);
+      box-shadow:0 0 25px rgba(255,255,255,0.5);
+    }
+    .arrow-container {
+      margin-top:30px;
+      display:flex; flex-direction:column;
+      align-items:center;
+      animation: float 2s ease-in-out infinite;
+    }
+    .arrow {
+      font-size:2rem; margin-bottom:5px;
+      transform: rotate(180deg);
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .verse {
+      margin-top:20px;
+      font-size:1.3rem;
+      max-width:600px;
+      opacity:0;
+      transition: opacity 0.5s ease;
+    }
+    .verse.show {
+      opacity:1;
+    }
+    .music-btn {
+      position:absolute; top:15px; right:15px;
+      background: rgba(255,255,255,0.2);
+      border:2px solid #fff;
+      border-radius:50%;
+      width:60px; height:60px;
+      font-size:1.5rem; color:#fff;
+      cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition: all 0.3s ease;
+      box-shadow:0 0 10px rgba(255,255,255,0.3);
+    }
+    .music-btn:hover {
+      transform: scale(1.1);
+      background: rgba(255,255,255,0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Muitos emojis espalhados -->
+  <script>
+    const emojis = ['✝️','🙏','🔥','💖'];
+    for (let i = 0; i < 30; i++) {
+      const emoji = document.createElement('div');
+      emoji.className = 'floating-emoji';
+      emoji.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      emoji.style.top = (Math.random()*90)+'%';
+      emoji.style.left = (Math.random()*90)+'%';
+      emoji.style.animationDelay = (Math.random()*4)+'s';
+      document.body.appendChild(emoji);
+    }
+  </script>
+
+  <button class="music-btn" id="musicToggle">🎵</button>
+
+  <h1>✨ SEJA BEM-VINDO! ✝️🔥</h1>
+
+  <div class="box" onclick="showVerse()">
+    <span>💫 Geração Kadosh 💫</span>
+  </div>
+
+  <div class="arrow-container">
+    <div class="arrow">⬆</div>
+    <div>👇 Clique aqui! 👇</div>
+  </div>
+
+  <div id="verse" class="verse"></div>
+
+  <script>
+    const verseElement = document.getElementById("verse");
+    const verses = [
+      "“Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.” — Salmos 119:105 ✨",
+      "“Toda a Escritura é inspirada por Deus e útil para o ensino.” — 2 Timóteo 3:16 🙏",
+      "“Antes, o seu prazer está na lei do Senhor.” — Salmos 1:2 💖",
+      "“Não se aparte da tua boca o livro desta lei; medita nele dia e noite.” — Josué 1:8 🔥"
+    ];
+    function showVerse(){
+      const randomVerse = verses[Math.floor(Math.random()*verses.length)];
+      verseElement.textContent = randomVerse;
+      verseElement.classList.add("show");
+    }
+
+    const musicToggle = document.getElementById("musicToggle");
+    let isPlaying = false;
+    musicToggle.addEventListener("click",()=>{
+      if(!isPlaying) {
+        window.open("https://www.youtube.com/watch?v=oCLUawi4HYY","_blank");
+        musicToggle.textContent = "⏸️";
+        isPlaying = true;
+      } else {
+        // não há pausa porque abrimos em nova aba
+        isPlaying = false;
+        musicToggle.textContent = "🎵";
+      }
+    });
+  </script>
+</body>
+</html>
