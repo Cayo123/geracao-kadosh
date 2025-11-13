@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geração Kadosh - Culto Jovem</title>
+
+<style>
+/* Fundo e fonte geral */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #3b0ca0, #6f00ff, #8a2be2);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Título pulsando como coração */
+h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  background: linear-gradient(90deg, #ff007f, #ffae00, #00ffea, #ff007f);
+  background-size: 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pulsar 1.3s infinite, gradiente 3s infinite linear;
+  text-shadow: 0 0 25px rgba(255, 0, 128, 0.4);
+  margin-bottom: 60px;
+}
+
+/* Animação de pulsação (coração) */
+@keyframes pulsar {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.08); }
+  40% { transform: scale(0.95); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Animação de gradiente de cor */
+@keyframes gradiente {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Quadrado clicável */
+.box {
+  width: 250px;
+  height: 250px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 3px solid #fff;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: brilho 1.5s infinite alternate;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Brilho do quadrado */
+@keyframes brilho {
+  from { box-shadow: 0 0 10px #00ffff; }
+  to { box-shadow: 0 0 40px #00ffff, 0 0 60px #00ffff; }
+}
+
+.box:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* Texto e seta */
+.arrow-container {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: float 2s ease-in-out infinite;
+}
+
+.arrow {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Verso que aparece */
+.verse {
+  margin-top: 20px;
+  font-size: 1.3rem;
+  max-width: 600px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.verse.show {
+  opacity: 1;
+}
+</style>
+</head>
+
+<body>
+  <h1>SEJA BEM-VINDO!</h1>
+
+  <div class="box" onclick="showVerse()">
+    <span>Geração Kadosh</span>
+  </div>
+
+  <div class="arrow-container">
+    <div class="arrow">⬆</div>
+    <div>Clique aqui!</div>
+  </div>
+
+  <div id="verse" class="verse"></div>
+
+  <script>
+  function showVerse() {
+    const verseElement = document.getElementById("verse");
+    const verses = [
+      "“Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.” — Salmos 119:105",
+      "“Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção e para a instrução na justiça.” — 2 Timóteo 3:16",
+      "“Antes, o seu prazer está na lei do Senhor, e na sua lei medita de dia e de noite.” — Salmos 1:2",
+      "“Não se aparte da tua boca o livro desta lei; medita nele dia e noite.” — Josué 1:8"
+    ];
+
+    const randomVerse = verses[Math.floor(Math.random() * verses.length)];
+    verseElement.textContent = randomVerse;
+    verseElement.classList.add("show");
+  }
+  </script>
+</body>
+</html>
